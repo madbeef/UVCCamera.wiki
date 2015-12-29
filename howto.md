@@ -10,6 +10,7 @@
 
   * MainActivity :
 
+***
 ### 2. USBCameraTest
 
 这个项目跟USBCameraTest0几乎一样，但是用的是TextureView，代替了之前的SurfaceView，还是不能录像。
@@ -17,6 +18,7 @@
   * AspectRatioViewInterface :
   * CheckableLinearLayout :
   * UVCCameraTextureView :
+***
 
 ### 3. USBCameraTest2  
 
@@ -24,7 +26,7 @@
 #### video
   * Encoder :
   * SurfaceEncoder :
-
+***
 
 ### 4. USBCameraTest3
 
@@ -44,15 +46,20 @@
   * EGLBase :
   * GLDrawer2D :
   * RenderHandler :
+***
 
 ### 5. USBCameraTest4
 
-这个范例没有添加功能，但把录像变成了后台服务。
-This sample shows the way to access UVC camera and save video images on background service. This is one of the most complex sample because this requires IPC using AIDL.  
+这个范例没有添加新功能，但可以把录像变成后台service。这样就可以关上屏幕持续录像了。不过，这个范例使用了IPC机制并用了AIDL。
+ > 因为比较特殊，暂不介绍。
+***
 
-6 ) USBCameraTest5  
-This is almost same as USBCameraTest3 but save video images using IFrameCallback interface instead of using input Surface from MediaCodec encoder.  
-In most case, you should not use IFrameCallback to save images because IFrameCallback is much slower than using Surface. But IFrameCallback will be useful if you want to get video frame data and process them by yourself or passing them to other external library as byte buffer.  
+### 6. USBCameraTest5  
+
+范例5与范例3很相似，但在保存截图部分用的是**IFrameCallback**，而不是MediaCodec。
+大多数情况下用IFrameCallback效率都是比较低的，但是IFrameCallback提取的视频帧可以作为byte buffer来做更多额外的处理。
+#### 把glutils目录删掉了。
+***
 
 7 ) USBCameraTest6  
 This shows how to split video images to multiple Surface. You can see video images side by side view on this app. This sample also show how to use EGL to render image. If you want to show video images after adding visual effect/filter effects, this sample may help you.  
