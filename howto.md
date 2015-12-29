@@ -32,12 +32,14 @@
 #### widget里多了————
   * CameraViewInterface :
   * UVCCameraTextureView2 :
+
 #### 去掉了video，添加了encoder
   * MediaAudioEncoder :录音
   * MediaEncoder :
   * MediaMuxerWrapper :
   * MediaSurfaceEncoder :
   * MediaVideoEncoder :
+
 #### 多了glutils
   * EGLBase :
   * GLDrawer2D :
