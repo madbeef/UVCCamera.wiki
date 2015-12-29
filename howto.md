@@ -1,22 +1,51 @@
-## About samples
+## 范例简介
 
-There are 8 samples are available now.  
+这个范例里现在有8个项目。  
 
-Note: Unless you actually need and you know what you should do, please do not change class(file) name and field name of UVCCamera.java otherwise app will crash when accessing USB camera function.
+> Note: 除非真的有必要并且你不会改出错来，否则最好不要修改UVCCamera.java的class名称和字段名,否则APP会在接上USB摄像头的时候罢工.
 
-1 ) USBCameraTest0  
-This is most simple project that only show how to start/stop previewing using SurfaceView.  
+### 1. USBCameraTest0
 
-2 ) USBCameraTest  
-This is most simple project that only show how to start/stop previewing. This is almost same as USBCameraTest0, but use customized TextureView to show camera images instead of using SurfaceView.  
+这是最简单的范例了，只有MainActivity一个。用的是SurfaceView，只有简单的开关视频的功能，不能录像。
 
-3 ) USBCameraTest2  
-This is sample project that show how to record video from UVC camera(without audio) as .MP4 file using MediaCodec encoder. This sample requires API>=18 because MediaMuxer is only supported API>=18.  
+  * MainActivity :
 
-4 ) USBCameraTest3  
-This is sample project that show how to record video(from UVC camera) with audio(from internal mic) as .MP4 file. This also shows several ways to capture still image.  This sample may most useful as base project of your customized app.  
+### 2. USBCameraTest
 
-5 ) USBCameraTest4  
+这个项目跟USBCameraTest0几乎一样，但是用的是TextureView，代替了之前的SurfaceView，还是不能录像。
+#### widget
+  * AspectRatioViewInterface :
+  * CheckableLinearLayout :
+  * UVCCameraTextureView :
+
+### 3. USBCameraTest2  
+
+从这个范例开始可以录像了。该范例使用MediaCodec Encoder录制视频为.MP4文件。因为用到了MediaMuxer，所以必须用18以上的开发包（Android 4.3以上）。
+#### video
+  * Encoder :
+  * SurfaceEncoder :
+
+
+### 4. USBCameraTest3
+
+这个范例除了录像还可以录音了（用内置麦克风），并且还可以保存视频截图。推荐以这个范例为基础编写自己的APP。
+#### widget里多了————
+  * CameraViewInterface :
+  * UVCCameraTextureView2 :
+#### 去掉了video，添加了encoder
+  * MediaAudioEncoder :录音
+  * MediaEncoder :
+  * MediaMuxerWrapper :
+  * MediaSurfaceEncoder :
+  * MediaVideoEncoder :
+#### 多了glutils
+  * EGLBase :
+  * GLDrawer2D :
+  * RenderHandler :
+
+### 5. USBCameraTest4
+
+这个范例没有添加功能，但把录像变成了后台服务。
 This sample shows the way to access UVC camera and save video images on background service. This is one of the most complex sample because this requires IPC using AIDL.  
 
 6 ) USBCameraTest5  
