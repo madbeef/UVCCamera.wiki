@@ -23,9 +23,11 @@
 ### 3. USBCameraTest2  
 
 从这个范例开始可以录像了。该范例使用MediaCodec Encoder录制视频为.MP4文件。因为用到了MediaMuxer，所以必须用18以上的开发包（Android 4.3以上）。
+#### main  
+  * 多了录制部分，该范例没有截图，同时删除了一些USBMonitor.OnDeviceConnectListener的代码。
 #### video
   * Encoder :
-  * SurfaceEncoder :
+  * SurfaceEncoder :+1: 
 ***
 
 ### 4. USBCameraTest3
